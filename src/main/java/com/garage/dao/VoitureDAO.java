@@ -6,6 +6,7 @@ import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.util.ArrayList;
 
+import com.garage.model.Etat;
 import com.garage.model.Voiture;
 
 public class VoitureDAO {
@@ -18,7 +19,7 @@ public class VoitureDAO {
 			ps.setString(1, voiture.getImmatriculation());
 			ps.setString(2, voiture.getMarque());
 			ps.setString(3, voiture.getModele());
-			ps.setString(4, voiture.getEtat());
+			ps.setString(4, voiture.getEtat().name());
 			
 			ps.executeUpdate();
 			ps.close();
@@ -38,7 +39,7 @@ public class VoitureDAO {
 			ps.setString(1, voiture.getImmatriculation());
 			ps.setString(2, voiture.getMarque());
 			ps.setString(3, voiture.getModele());
-			ps.setString(4, voiture.getEtat());
+			ps.setString(4, voiture.getEtat().name());
 			ps.setString(5, immatriculation);
 			
 			ps.executeUpdate();
@@ -79,7 +80,7 @@ public class VoitureDAO {
 					rs.getString("immatriculation"), 
 					rs.getString("marque"), 
 					rs.getString("modele"), 
-					rs.getString("etat"));
+					Etat.valueOf(rs.getString("etat")));
 				voitures.add(voiture);
 			}
 			ps.close();
@@ -106,7 +107,7 @@ public class VoitureDAO {
 					rs.getString("immatriculation"), 
 					rs.getString("marque"), 
 					rs.getString("modele"), 
-					rs.getString("etat"));
+					Etat.valueOf(rs.getString("etat")));
 				rs.close();
 				ps.close();
 				ConnexionDB.fermerConnection(conn);
