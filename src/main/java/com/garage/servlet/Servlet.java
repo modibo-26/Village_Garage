@@ -4,6 +4,7 @@ import java.io.IOException;
 import java.util.ArrayList;
 
 import com.garage.dao.VoitureDAO;
+import com.garage.model.Etat;
 import com.garage.model.Voiture;
 
 import jakarta.servlet.ServletException;
@@ -42,7 +43,7 @@ public class Servlet extends HttpServlet {
 	    			request.getParameter("immatriculation"), 
 	    			request.getParameter("marque"), 
 	    			request.getParameter("modele"),
-	    			request.getParameter("etat"));
+	    			Etat.valueOf(request.getParameter("etat")));
 	        	
 	        	dao.ajouterVoiture(voiture);
 	        	
@@ -52,7 +53,7 @@ public class Servlet extends HttpServlet {
 	    			request.getParameter("immatriculation"), 
 	    			request.getParameter("marque"), 
 	    			request.getParameter("modele"),
-	    			request.getParameter("etat"));
+	    			Etat.valueOf(request.getParameter("etat")));
 	        	
 	        	dao.modifierVoiture(immatriculation, voiture);
 	        	

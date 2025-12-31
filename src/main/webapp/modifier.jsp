@@ -20,8 +20,11 @@
 		<label for"modele">Modele</label>
 		<input type="text" name="modele" value="${param.modele}">
 		
-		<label for"etat">Etat</label>
-		<input type="text" name="etat" value="${param.etat}">
+		<select name="etat">
+	        <option value="prisEnCharge" ${param.etat == 'prisEnCharge' ? 'selected' : ''}>Pris en charge</option>
+	        <option value="enCours" ${param.etat == 'enCours' ? 'selected' : ''}>En cours</option>
+	        <option value="termine" ${param.etat == 'termine' ? 'selected' : ''}>Terminé</option>
+	    </select>
 		
 	
         <input type="hidden" name="action" value="modifier">

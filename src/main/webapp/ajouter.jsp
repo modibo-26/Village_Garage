@@ -19,8 +19,11 @@
 		<label for"modele">Modele</label>
 		<input type="text" name="modele">
 		
-		<label for"etat">Etat</label>
-		<input type="text" name="etat">
+		<select name="etat">
+	        <option value="prisEnCharge">Pris en charge</option>
+	        <option value="enCours">En cours</option>
+	        <option value="termine">Terminé</option>
+	    </select>
 		
         <input type="hidden" name="action" value="ajouter">
         <button type="submit">Ajouter</button>

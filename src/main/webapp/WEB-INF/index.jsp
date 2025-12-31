@@ -18,7 +18,7 @@
 		       <td>${voiture.immatriculation}</td>
 		       <td>${voiture.marque}</td>
 		       <td>${voiture.modele}</td>
-		       <td>${voiture.etat}</td>
+		       <td>${voiture.etat.toString()}</td>
 		       <td>
 		       		<a href="${pageContext.request.contextPath}/modifier.jsp?immatriculation=${voiture.immatriculation}&marque=${voiture.marque}&modele=${voiture.modele}&etat=${voiture.etat}">
 		       		

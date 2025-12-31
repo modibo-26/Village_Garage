@@ -5,10 +5,10 @@ public class Voiture {
 	private String immatriculation;
 	private String marque;
 	private String modele;
-	private String etat;
+	private Etat etat;
 	
 	
-	public Voiture(String immatriculation, String marque, String modele, String etat) {
+	public Voiture(String immatriculation, String marque, String modele, Etat etat) {
 		this.immatriculation = immatriculation;
 		this.marque = marque;
 		this.modele = modele;
@@ -50,12 +50,12 @@ public class Voiture {
 	}
 
 
-	public String getEtat() {
+	public Etat getEtat() {
 		return etat;
 	}
 
 
-	public void setEtat(String etat) {
+	public void setEtat(Etat etat) {
 		this.etat = etat;
 	}
 
